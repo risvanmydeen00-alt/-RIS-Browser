@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,13 +9,22 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f3f6fc;color:#18233c;min-height:100vh;transition:.3s}
 body.dark{background:#10182b;color:white}
-header{height:75px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:white;box-shadow:0 3px 20px #00000008}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:white;box-shadow:0 3px 20px #00000008}
 .dark header{background:#19243b}
-.logo{font-size:25px;font-weight:800;color:#2878ef}
+.logo{font-size:24px;font-weight:800;color:#2878ef}
 .logo span{color:#18233c}
 .dark .logo span{color:white}
-.theme{border:0;background:#eaf1ff;border-radius:50%;width:42px;height:42px;font-size:20px}
-main{max-width:760px;margin:90px auto 50px;padding:20px;text-align:center}
+.theme{border:0;background:#eaf1ff;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer}
+.tabs-area{display:flex;align-items:center;gap:7px;padding:12px 5%;background:#e8eef8;overflow-x:auto}
+.dark .tabs-area{background:#151f34}
+.tabs{display:flex;gap:7px;overflow-x:auto;flex:1}
+.tab{display:flex;align-items:center;gap:12px;min-width:115px;max-width:190px;padding:11px 13px;background:#fff;border-radius:10px 10px 0 0;color:#52617b;border:1px solid #dce4f0;cursor:pointer;font-size:13px}
+.dark .tab{background:#202e49;color:#cbd5e8;border-color:#34425c}
+.tab.active{background:#2878ef;color:white;border-color:#2878ef}
+.tab-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.close-tab{font-size:17px;line-height:1;opacity:.8}
+.add-tab{flex-shrink:0;border:0;background:#2878ef;color:white;border-radius:10px;width:38px;height:38px;font-size:23px;cursor:pointer}
+main{max-width:760px;margin:65px auto 45px;padding:20px;text-align:center}
 .greeting{font-size:14px;color:#8290a8;margin-bottom:18px}
 h1{font-size:44px;margin-bottom:12px}
 h1 span{color:#2878ef}
@@ -24,8 +32,8 @@ h1 span{color:#2878ef}
 .search{display:flex;padding:8px;background:white;border-radius:50px;box-shadow:0 8px 35px #1d4c9915;border:1px solid #e5eaf3}
 .dark .search{background:#202e49;border-color:#34425c}
 .search input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:14px 18px;font-size:16px;color:inherit}
-.search button{border:0;background:#2878ef;color:white;padding:0 22px;border-radius:35px;font-size:15px;font-weight:bold}
-.section{margin-top:45px;text-align:left}
+.search button{border:0;background:#2878ef;color:white;padding:0 22px;border-radius:35px;font-size:15px;font-weight:bold;cursor:pointer}
+.section{margin-top:42px;text-align:left}
 .section h3{font-size:16px;margin-bottom:20px}
 .shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
 .shortcut{text-decoration:none;color:inherit;background:white;padding:20px 8px;border-radius:18px;border:1px solid #e8edf5;text-align:center}
@@ -35,19 +43,33 @@ h1 span{color:#2878ef}
 .history{background:white;border:1px solid #e8edf5;border-radius:15px;padding:15px}
 .history-item{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #e9edf3;gap:10px}
 .history-item:last-child{border:0}
-.history-item button{border:0;background:transparent;color:#2878ef;font-size:14px}
-.clear{border:0;background:#fff0f0;color:#d44;padding:8px 12px;border-radius:10px}
+.history-item button{border:0;background:transparent;color:#2878ef;font-size:14px;cursor:pointer}
+.clear{border:0;background:#fff0f0;color:#d44;padding:8px 12px;border-radius:10px;cursor:pointer}
 .empty{color:#8995a8;text-align:center;padding:20px;font-size:14px}
-.info{margin-top:55px;color:#96a2b6;font-size:12px}
+.info{margin-top:50px;color:#96a2b6;font-size:12px}
 footer{text-align:center;padding:25px;color:#98a4b6;font-size:12px}
-@media(max-width:500px){main{margin-top:75px}h1{font-size:35px}.shortcuts{gap:8px}.shortcut{padding:17px 4px}.shortcut p{font-size:11px}}
+@media(max-width:500px){
+main{margin-top:45px}
+h1{font-size:35px}
+.shortcuts{gap:8px}
+.shortcut{padding:17px 4px}
+.shortcut p{font-size:11px}
+.tabs-area{padding:10px 3%}
+.tab{min-width:105px}
+}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">🌐 RIS <span>Browser</span></div>
 <button class="theme" onclick="toggleTheme()" id="theme">🌙</button>
 </header>
+
+<div class="tabs-area">
+<div class="tabs" id="tabs"></div>
+<button class="add-tab" onclick="newTab()" title="New Tab">+</button>
+</div>
 
 <main>
 <div class="greeting">WELCOME TO YOUR PERSONAL BROWSER</div>
@@ -62,14 +84,14 @@ footer{text-align:center;padding:25px;color:#98a4b6;font-size:12px}
 <div class="section">
 <h3>⚡ Quick Access</h3>
 <div class="shortcuts">
-<a class="shortcut" href="https://www.google.com"><div class="icon">🔍</div><p>Google</p></a>
-<a class="shortcut" href="https://www.youtube.com"><div class="icon">▶️</div><p>YouTube</p></a>
-<a class="shortcut" href="https://www.instagram.com"><div class="icon">📸</div><p>Instagram</p></a>
-<a class="shortcut" href="https://www.facebook.com"><div class="icon">👥</div><p>Facebook</p></a>
-<a class="shortcut" href="https://www.wikipedia.org"><div class="icon">📚</div><p>Wikipedia</p></a>
-<a class="shortcut" href="https://www.google.com/maps"><div class="icon">🗺️</div><p>Maps</p></a>
-<a class="shortcut" href="https://mail.google.com"><div class="icon">✉️</div><p>Gmail</p></a>
-<a class="shortcut" href="https://github.com"><div class="icon">💻</div><p>GitHub</p></a>
+<a class="shortcut" href="https://www.google.com" target="_blank"><div class="icon">🔍</div><p>Google</p></a>
+<a class="shortcut" href="https://www.youtube.com" target="_blank"><div class="icon">▶️</div><p>YouTube</p></a>
+<a class="shortcut" href="https://www.instagram.com" target="_blank"><div class="icon">📸</div><p>Instagram</p></a>
+<a class="shortcut" href="https://www.facebook.com" target="_blank"><div class="icon">👥</div><p>Facebook</p></a>
+<a class="shortcut" href="https://www.wikipedia.org" target="_blank"><div class="icon">📚</div><p>Wikipedia</p></a>
+<a class="shortcut" href="https://www.google.com/maps" target="_blank"><div class="icon">🗺️</div><p>Maps</p></a>
+<a class="shortcut" href="https://mail.google.com" target="_blank"><div class="icon">✉️</div><p>Gmail</p></a>
+<a class="shortcut" href="https://github.com" target="_blank"><div class="icon">💻</div><p>GitHub</p></a>
 </div>
 </div>
 
@@ -87,32 +109,104 @@ footer{text-align:center;padding:25px;color:#98a4b6;font-size:12px}
 <footer>© 2026 RIS Browser · Made with ❤️</footer>
 
 <script>
+let tabs=[];
+let activeTab=1;
+let nextId=2;
+
+function loadTabs(){
+try{
+const saved=JSON.parse(localStorage.getItem("ris-tabs")||"null");
+if(Array.isArray(saved)&&saved.length){
+tabs=saved;
+activeTab=Number(localStorage.getItem("ris-active-tab"))||tabs[0].id;
+nextId=Math.max(...tabs.map(t=>t.id))+1;
+if(!tabs.some(t=>t.id===activeTab))activeTab=tabs[0].id;
+}else{
+tabs=[{id:1,title:"New Tab",query:""}];
+}
+}catch(e){
+tabs=[{id:1,title:"New Tab",query:""}];
+}
+}
+
+function saveTabs(){
+localStorage.setItem("ris-tabs",JSON.stringify(tabs));
+localStorage.setItem("ris-active-tab",String(activeTab));
+}
+
+function renderTabs(){
+const box=document.getElementById("tabs");
+box.innerHTML=tabs.map(t=>
+'<div class="tab '+(t.id===activeTab?'active':'')+'" onclick="switchTab('+t.id+')">'+
+'<span class="tab-name">🌐 '+escapeHTML(t.title)+'</span>'+
+'<span class="close-tab" onclick="closeTab(event,'+t.id+')">×</span>'+
+'</div>'
+).join("");
+}
+
+function newTab(){
+const id=nextId++;
+tabs.push({id:id,title:"New Tab",query:""});
+activeTab=id;
+saveTabs();
+renderTabs();
+document.getElementById("query").value="";
+document.getElementById("query").focus();
+}
+
+function switchTab(id){
+activeTab=id;
+saveTabs();
+renderTabs();
+const tab=tabs.find(t=>t.id===id);
+document.getElementById("query").value=tab?tab.query:"";
+}
+
+function closeTab(e,id){
+e.stopPropagation();
+if(tabs.length===1){
+tabs[0]={id:tabs[0].id,title:"New Tab",query:""};
+activeTab=tabs[0].id;
+}else{
+const index=tabs.findIndex(t=>t.id===id);
+tabs=tabs.filter(t=>t.id!==id);
+if(activeTab===id){
+activeTab=tabs[Math.max(0,index-1)].id;
+}
+}
+saveTabs();
+renderTabs();
+const tab=tabs.find(t=>t.id===activeTab);
+document.getElementById("query").value=tab?tab.query:"";
+}
+
 function getHistory(){
 try{
 const data=JSON.parse(localStorage.getItem("ris-history")||"[]");
 return Array.isArray(data)?data:[];
-}catch(error){
-return [];
-}
+}catch(e){return [];}
 }
 
 function saveHistory(q){
-let history=getHistory();
-history=history.filter(x=>x!==q);
-history.unshift(q);
-try{
-localStorage.setItem("ris-history",JSON.stringify(history.slice(0,20)));
-}catch(error){
-console.log("History could not be saved",error);
-}
+let h=getHistory().filter(x=>x!==q);
+h.unshift(q);
+localStorage.setItem("ris-history",JSON.stringify(h.slice(0,20)));
 }
 
 function searchWeb(e){
 e.preventDefault();
-let q=document.getElementById("query").value.trim();
+const q=document.getElementById("query").value.trim();
 if(!q)return;
 
+const tab=tabs.find(t=>t.id===activeTab);
+if(tab){
+tab.query=q;
+tab.title=q.length>16?q.slice(0,16)+"…":q;
+}
+saveTabs();
+renderTabs();
 saveHistory(q);
+showHistory();
 
 let url;
 if(/^https?:\/\//i.test(q)){
@@ -122,18 +216,20 @@ url="https://"+q;
 }else{
 url="https://www.google.com/search?q="+encodeURIComponent(q);
 }
-window.location.href=url;
+
+const opened=window.open(url,"_blank");
+if(!opened){
+alert("Your browser blocked the new tab. Please allow pop-ups for this site and try again.");
+}
 }
 
 function showHistory(){
-let h=getHistory();
-let box=document.getElementById("history");
-
+const h=getHistory();
+const box=document.getElementById("history");
 if(!h.length){
 box.innerHTML='<div class="empty">No searches yet. Start searching!</div>';
 return;
 }
-
 box.innerHTML=h.map((x,i)=>
 '<div class="history-item"><span>🔎 '+escapeHTML(String(x))+'</span><button onclick="repeatSearch('+i+')">Search ↗</button></div>'
 ).join("");
@@ -141,16 +237,12 @@ box.innerHTML=h.map((x,i)=>
 
 function escapeHTML(s){
 return s.replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
 }
 
 function repeatSearch(i){
-let h=getHistory();
+const h=getHistory();
 if(h[i]){
 document.getElementById("query").value=h[i];
 document.querySelector(".search").requestSubmit();
@@ -166,7 +258,7 @@ showHistory();
 
 function toggleTheme(){
 document.body.classList.toggle("dark");
-let dark=document.body.classList.contains("dark");
+const dark=document.body.classList.contains("dark");
 document.getElementById("theme").textContent=dark?"☀️":"🌙";
 localStorage.setItem("ris-theme",dark?"dark":"light");
 }
@@ -178,16 +270,15 @@ document.getElementById("theme").textContent="☀️";
 }
 }
 
+loadTabs();
+renderTabs();
 loadTheme();
 showHistory();
 
-/* Refresh history when returning from Google or another website */
 window.addEventListener("pageshow",showHistory);
 window.addEventListener("focus",showHistory);
-document.addEventListener("visibilitychange",function(){
-if(!document.hidden){
-showHistory();
-}
+document.addEventListener("visibilitychange",()=>{
+if(!document.hidden)showHistory();
 });
 </script>
 </body>
