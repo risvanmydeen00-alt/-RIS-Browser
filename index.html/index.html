@@ -7,13 +7,13 @@
 <style>
 :root{
 --bg1:#dce9ff;--bg2:#e9e4ff;--text:#17233c;--muted:#71809b;
---glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.48);
+--glass:rgba(255,255,255,.76);--glass2:rgba(255,255,255,.5);
 --border:rgba(255,255,255,.85);--blue:#3478f6;
 --shadow:0 12px 35px rgba(57,85,140,.13);
 }
 body.dark{
 --bg1:#10182b;--bg2:#211b39;--text:#f3f5ff;--muted:#a8b1c8;
---glass:rgba(34,43,66,.88);--glass2:rgba(42,51,76,.72);
+--glass:rgba(34,43,66,.9);--glass2:rgba(42,51,76,.75);
 --border:rgba(255,255,255,.12);--blue:#78a8ff;
 --shadow:0 12px 35px rgba(0,0,0,.28);
 }
@@ -37,7 +37,6 @@ body.private-mode{
 background:radial-gradient(circle at 15% 5%,#45415d 0,transparent 35%),
 linear-gradient(145deg,#171725,#29263b);
 }
-body.private-mode .hero h1 span{background:linear-gradient(100deg,#c5a8ff,#8e83ff);background-clip:text}
 button,input{font:inherit}
 button{cursor:pointer}
 .app{max-width:850px;margin:auto;padding:18px 16px 45px}
@@ -52,23 +51,22 @@ backdrop-filter:blur(22px) saturate(150%);
 .logo{
 width:37px;height:37px;border-radius:13px;display:grid;place-items:center;
 color:white;font-size:19px;background:linear-gradient(135deg,#438bff,#7654e8);
-box-shadow:0 5px 15px #668cf866;
 }
 .top-actions{display:flex;gap:7px}
 .icon-btn{
 min-width:39px;height:39px;padding:0 10px;border:1px solid var(--border);
 border-radius:14px;background:var(--glass2);color:var(--text);font-size:17px;
 }
-.private-btn.active{background:#38324f;color:white;border-color:#8b78c9}
+.private-btn.active{background:#38324f;color:white}
 .tabs{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:5px 2px 13px}
 .tab{
 min-width:105px;max-width:155px;padding:10px 12px;border-radius:14px;
 background:var(--glass2);border:1px solid var(--border);color:var(--text);
 font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
-.tab.active{background:var(--blue);color:white;border-color:transparent}
+.tab.active{background:var(--blue);color:white}
 .tab span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tab-close{font-size:17px;opacity:.8}
+.tab-close{font-size:17px}
 .add-tab{
 min-width:38px;height:38px;border-radius:13px;border:1px solid var(--border);
 background:var(--glass2);color:var(--text);font-size:21px;
@@ -80,7 +78,7 @@ background:var(--glass2);color:var(--text);font-size:21px;
 .private-banner{
 display:none;text-align:center;padding:11px;margin-bottom:18px;
 border:1px solid #9a85d8;border-radius:16px;
-background:rgba(75,61,111,.35);color:var(--text);font-size:13px;
+background:rgba(75,61,111,.35);font-size:13px;
 }
 body.private-mode .private-banner{display:block}
 .hero{text-align:center;padding:8px 0 20px}
@@ -103,13 +101,11 @@ box-shadow:0 10px 28px rgba(60,90,150,.13);
 .shortcut{
 padding:16px 5px 13px;text-align:center;border:1px solid var(--border);
 border-radius:21px;background:var(--glass2);color:var(--text);
-transition:transform .2s,background .2s;
 }
 .shortcut:active{transform:scale(.95)}
-.shortcut .app-icon{
+.app-icon{
 width:48px;height:48px;margin:0 auto 9px;border-radius:15px;
 display:grid;place-items:center;background:var(--glass);
-box-shadow:0 5px 14px rgba(50,70,120,.09);
 overflow:hidden;padding:5px;
 }
 .app-icon img{width:100%;height:100%;object-fit:contain;display:block}
@@ -131,7 +127,7 @@ overflow:hidden;padding:5px;
 .hero h1{font-size:34px}
 .shortcuts{gap:9px}
 .shortcut{padding:13px 3px}
-.shortcut .app-icon{width:43px;height:43px}
+.app-icon{width:43px;height:43px}
 .navbar{gap:0}
 .nav-btn{min-width:42px}
 .download-form{flex-wrap:wrap}
@@ -144,22 +140,22 @@ overflow:hidden;padding:5px;
 <header class="topbar glass">
 <div class="brand"><div class="logo">R</div><span>RIS Browser</span></div>
 <div class="top-actions">
-<button class="icon-btn private-btn" id="privateBtn" onclick="togglePrivate()" title="Incognito">🕶️</button>
-<button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+<button type="button" class="icon-btn private-btn" id="privateBtn">🕶️</button>
+<button type="button" class="icon-btn" id="themeBtn">🌙</button>
 </div>
 </header>
 
 <div class="tabs" id="tabs"></div>
 
 <nav class="navbar glass">
-<button class="nav-btn" id="backBtn" onclick="goBack()">←<small>Back</small></button>
-<button class="nav-btn" id="forwardBtn" onclick="goForward()">→<small>Next</small></button>
-<button class="nav-btn" onclick="goHome()">⌂<small>Home</small></button>
-<button class="nav-btn" onclick="refreshPage()">↻<small>Refresh</small></button>
-<button class="nav-btn" onclick="saveBookmark()">☆<small>Save</small></button>
+<button type="button" class="nav-btn" id="backBtn">←<small>Back</small></button>
+<button type="button" class="nav-btn" id="forwardBtn">→<small>Next</small></button>
+<button type="button" class="nav-btn" id="homeBtn">⌂<small>Home</small></button>
+<button type="button" class="nav-btn" id="refreshBtn">↻<small>Refresh</small></button>
+<button type="button" class="nav-btn" id="saveBtn">☆<small>Save</small></button>
 </nav>
 
-<div class="private-banner">🕶️ Private Session Active · History and tabs are not saved</div>
+<div class="private-banner">🕶️ Private Session Active · RIS Browser will not save this session's searches or tabs</div>
 
 <main>
 <section class="hero">
@@ -167,7 +163,7 @@ overflow:hidden;padding:5px;
 <p>A beautiful browsing experience, made for you.</p>
 </section>
 
-<form class="search-box" onsubmit="searchWeb(event)">
+<form class="search-box" id="searchForm">
 <span>⌕</span>
 <input id="searchInput" type="text" placeholder="Search Google or enter a website..." autocomplete="off">
 <button class="search-btn" type="submit">Search ↗</button>
@@ -175,33 +171,33 @@ overflow:hidden;padding:5px;
 
 <div class="section-head"><h3>⚡ Quick Access</h3></div>
 <section class="shortcuts">
-<button class="shortcut" onclick="openPage('https://google.com','Google')"><div class="app-icon"><img src="https://www.google.com/favicon.ico" alt="Google"></div><span>Google</span></button>
-<button class="shortcut" onclick="openPage('https://youtube.com','YouTube')"><div class="app-icon"><img src="https://cdn.simpleicons.org/youtube/FF0000" alt="YouTube"></div><span>YouTube</span></button>
-<button class="shortcut" onclick="openPage('https://instagram.com','Instagram')"><div class="app-icon"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"></div><span>Instagram</span></button>
-<button class="shortcut" onclick="openPage('https://facebook.com','Facebook')"><div class="app-icon"><img src="https://www.facebook.com/favicon.ico" alt="Facebook"></div><span>Facebook</span></button>
-<button class="shortcut" onclick="openPage('https://wikipedia.org','Wikipedia')"><div class="app-icon"><img src="https://www.wikipedia.org/static/favicon/wikipedia.ico" alt="Wikipedia"></div><span>Wikipedia</span></button>
-<button class="shortcut" onclick="openPage('https://maps.google.com','Maps')"><div class="app-icon"><img src="https://maps.google.com/favicon.ico" alt="Google Maps"></div><span>Maps</span></button>
-<button class="shortcut" onclick="openPage('https://gmail.com','Gmail')"><div class="app-icon"><img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico" alt="Gmail"></div><span>Gmail</span></button>
-<button class="shortcut" onclick="openPage('https://github.com','GitHub')"><div class="app-icon"><img src="https://github.com/favicon.ico" alt="GitHub"></div><span>GitHub</span></button>
+<button type="button" class="shortcut" data-url="https://google.com" data-title="Google"><div class="app-icon"><img src="https://www.google.com/favicon.ico" alt="Google"></div><span>Google</span></button>
+<button type="button" class="shortcut" data-url="https://youtube.com" data-title="YouTube"><div class="app-icon"><img src="https://cdn.simpleicons.org/youtube/FF0000" alt="YouTube"></div><span>YouTube</span></button>
+<button type="button" class="shortcut" data-url="https://instagram.com" data-title="Instagram"><div class="app-icon"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"></div><span>Instagram</span></button>
+<button type="button" class="shortcut" data-url="https://facebook.com" data-title="Facebook"><div class="app-icon"><img src="https://www.facebook.com/favicon.ico" alt="Facebook"></div><span>Facebook</span></button>
+<button type="button" class="shortcut" data-url="https://wikipedia.org" data-title="Wikipedia"><div class="app-icon"><img src="https://www.wikipedia.org/static/favicon/wikipedia.ico" alt="Wikipedia"></div><span>Wikipedia</span></button>
+<button type="button" class="shortcut" data-url="https://maps.google.com" data-title="Maps"><div class="app-icon"><img src="https://maps.google.com/favicon.ico" alt="Maps"></div><span>Maps</span></button>
+<button type="button" class="shortcut" data-url="https://gmail.com" data-title="Gmail"><div class="app-icon"><img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico" alt="Gmail"></div><span>Gmail</span></button>
+<button type="button" class="shortcut" data-url="https://github.com" data-title="GitHub"><div class="app-icon"><img src="https://github.com/favicon.ico" alt="GitHub"></div><span>GitHub</span></button>
 </section>
 
 <section class="panel glass">
-<div class="section-head"><h3>⬇️ Download Manager</h3><button onclick="clearDownloads()">Clear All</button></div>
-<form class="download-form" onsubmit="addDownload(event)">
+<div class="section-head"><h3>⬇️ Download Manager</h3><button type="button" id="clearDownloadsBtn">Clear All</button></div>
+<form class="download-form" id="downloadForm">
 <input id="downloadInput" type="url" placeholder="Paste direct download link..." required>
 <button class="primary-btn" type="submit">Add Link</button>
 </form>
 <div id="downloadList"></div>
-<p class="download-note">Note: Download availability depends on the website and Android browser. Some links may open instead of downloading.</p>
+<p class="download-note">Download behavior depends on the file host and Android browser. Some links may open in a new tab instead of downloading.</p>
 </section>
 
 <section class="panel glass">
-<div class="section-head"><h3>🕘 Search History</h3><button onclick="clearHistory()">Clear All</button></div>
+<div class="section-head"><h3>🕘 Search History</h3><button type="button" id="clearHistoryBtn">Clear All</button></div>
 <div id="historyList"></div>
 </section>
 
 <section class="panel glass">
-<div class="section-head"><h3>⭐ Bookmarks</h3><button onclick="clearBookmarks()">Clear All</button></div>
+<div class="section-head"><h3>⭐ Bookmarks</h3><button type="button" id="clearBookmarksBtn">Clear All</button></div>
 <div id="bookmarkList"></div>
 </section>
 </main>
@@ -209,133 +205,201 @@ overflow:hidden;padding:5px;
 </div>
 
 <script>
-let tabs=[];
-let activeTab=0;
+"use strict";
+
+function readStore(key,fallback){
+try{
+const value=JSON.parse(localStorage.getItem(key));
+return value===null?fallback:value;
+}catch(e){return fallback}
+}
+
+let tabs=readStore("ris-tabs",[]);
+let activeTab=Number(localStorage.getItem("ris-active-tab")||0);
 let privateMode=false;
 let privateTabs=[];
 let privateActiveTab=0;
-
-let historyList=JSON.parse(localStorage.getItem("ris-history")||"[]");
-let bookmarks=JSON.parse(localStorage.getItem("ris-bookmarks")||"[]");
-let downloads=JSON.parse(localStorage.getItem("ris-downloads")||"[]");
+let historyList=readStore("ris-history",[]);
+let bookmarks=readStore("ris-bookmarks",[]);
+let downloads=readStore("ris-downloads",[]);
 let darkMode=localStorage.getItem("ris-theme")==="dark";
 
+if(!Array.isArray(tabs)||!tabs.length){
+tabs=[makeTab()];
+activeTab=0;
+}
+if(activeTab<0||activeTab>=tabs.length)activeTab=0;
+
+function makeTab(){
+return {id:Date.now()+Math.floor(Math.random()*1000),title:"New Tab",query:"",url:"",history:[],index:-1};
+}
 function currentTabs(){return privateMode?privateTabs:tabs}
 function currentIndex(){return privateMode?privateActiveTab:activeTab}
-function setCurrentIndex(i){if(privateMode)privateActiveTab=i;else activeTab=i}
+function setCurrentIndex(i){
+if(privateMode)privateActiveTab=i;
+else activeTab=i;
+}
 function currentTab(){return currentTabs()[currentIndex()]}
 
-function createTab(){
-const list=currentTabs();
-list.push({id:Date.now()+Math.floor(Math.random()*1000),title:"New Tab",query:"",url:"",history:[],index:-1});
-setCurrentIndex(list.length-1);
-if(!privateMode)saveTabs();
-renderTabs();updateNavigationButtons();
-document.getElementById("searchInput").value="";
-}
 function saveTabs(){
 if(privateMode)return;
 localStorage.setItem("ris-tabs",JSON.stringify(tabs));
-localStorage.setItem("ris-active-tab",activeTab);
+localStorage.setItem("ris-active-tab",String(activeTab));
 }
-function loadTabs(){
-try{
-const saved=JSON.parse(localStorage.getItem("ris-tabs")||"[]");
-if(Array.isArray(saved)&&saved.length){
-tabs=saved;activeTab=Number(localStorage.getItem("ris-active-tab")||0);
-if(activeTab<0||activeTab>=tabs.length)activeTab=0;
-}else{
-tabs=[{id:Date.now(),title:"New Tab",query:"",url:"",history:[],index:-1}];
-activeTab=0;saveTabs();
-}
-}catch(e){
-tabs=[{id:Date.now(),title:"New Tab",query:"",url:"",history:[],index:-1}];activeTab=0;
-}
-renderTabs();updateNavigationButtons();
-}
+
 function renderTabs(){
-const container=document.getElementById("tabs");container.innerHTML="";
-const list=currentTabs();
-list.forEach((tab,i)=>{
+const container=document.getElementById("tabs");
+container.innerHTML="";
+currentTabs().forEach((tab,i)=>{
 const el=document.createElement("button");
+el.type="button";
 el.className="tab "+(i===currentIndex()?"active":"");
-const title=document.createElement("span");title.textContent=tab.title||"New Tab";
-const close=document.createElement("span");close.className="tab-close";close.textContent="×";
-close.onclick=e=>{e.stopPropagation();closeTab(i)};
-el.append(title,close);el.onclick=()=>switchTab(i);container.appendChild(el);
+const title=document.createElement("span");
+title.textContent=tab.title||"New Tab";
+const close=document.createElement("span");
+close.className="tab-close";
+close.textContent="×";
+close.addEventListener("click",e=>{
+e.stopPropagation();
+closeTab(i);
 });
-const add=document.createElement("button");add.className="add-tab";add.textContent="+";
-add.onclick=createTab;container.appendChild(add);
+el.append(title,close);
+el.addEventListener("click",()=>switchTab(i));
+container.appendChild(el);
+});
+const add=document.createElement("button");
+add.type="button";
+add.className="add-tab";
+add.textContent="+";
+add.addEventListener("click",createTab);
+container.appendChild(add);
 }
+
+function createTab(){
+const list=currentTabs();
+list.push(makeTab());
+setCurrentIndex(list.length-1);
+saveTabs();
+renderTabs();
+updateNavigationButtons();
+document.getElementById("searchInput").value="";
+}
+
 function switchTab(i){
-setCurrentIndex(i);if(!privateMode)saveTabs();renderTabs();
+setCurrentIndex(i);
+saveTabs();
+renderTabs();
 document.getElementById("searchInput").value=currentTab().query||"";
 updateNavigationButtons();
 }
+
 function closeTab(i){
 const list=currentTabs();
 if(list.length===1){
-list[0]={id:Date.now(),title:"New Tab",query:"",url:"",history:[],index:-1};
+list[0]=makeTab();
 setCurrentIndex(0);
 }else{
 list.splice(i,1);
 if(currentIndex()>=list.length)setCurrentIndex(list.length-1);
 else if(i<currentIndex())setCurrentIndex(currentIndex()-1);
 }
-if(!privateMode)saveTabs();
-renderTabs();document.getElementById("searchInput").value=currentTab().query||"";
+saveTabs();
+renderTabs();
+document.getElementById("searchInput").value=currentTab().query||"";
 updateNavigationButtons();
 }
+
 function makeUrl(value){
-let q=value.trim();
+const q=value.trim();
 if(/^https?:\/\//i.test(q))return q;
 if(/^[\w-]+(\.[\w-]+)+([/?#].*)?$/i.test(q))return "https://"+q;
 return "https://www.google.com/search?q="+encodeURIComponent(q);
 }
-function searchWeb(e){
-e.preventDefault();
-const input=document.getElementById("searchInput");
-const q=input.value.trim();if(!q)return;
-const url=makeUrl(q);
-const title=q.length>25?q.slice(0,25)+"…":q;
-if(!privateMode)addHistory(q);
-openPage(url,title,q);
+
+function openPage(url,title,query=""){
+const tab=currentTab();
+tab.history=tab.history||[];
+tab.history=tab.history.slice(0,tab.index+1);
+tab.history.push({url:url,title:title});
+tab.index=tab.history.length-1;
+tab.url=url;
+tab.title=title||"Website";
+tab.query=query||title||"";
+saveTabs();
+renderTabs();
+updateNavigationButtons();
+window.open(url,"_blank");
 }
+
 function addHistory(q){
 historyList=historyList.filter(x=>x.toLowerCase()!==q.toLowerCase());
-historyList.unshift(q);historyList=historyList.slice(0,20);
-localStorage.setItem("ris-history",JSON.stringify(historyList));showHistory();
+historyList.unshift(q);
+historyList=historyList.slice(0,20);
+localStorage.setItem("ris-history",JSON.stringify(historyList));
+showHistory();
 }
-function openPage(url,title,query=""){
-const tab=currentTab();tab.history=tab.history||[];
-tab.history=tab.history.slice(0,tab.index+1);
-tab.history.push({url,title});tab.index=tab.history.length-1;
-tab.url=url;tab.title=title||"Website";tab.query=query||title||"";
-if(!privateMode)saveTabs();
-renderTabs();updateNavigationButtons();
-window.open(url,"risExternal");
-}
+
+document.getElementById("searchForm").addEventListener("submit",function(e){
+e.preventDefault();
+const q=document.getElementById("searchInput").value.trim();
+if(!q)return;
+if(!privateMode)addHistory(q);
+const title=q.length>25?q.slice(0,25)+"…":q;
+openPage(makeUrl(q),title,q);
+});
+
+document.querySelectorAll(".shortcut").forEach(button=>{
+button.addEventListener("click",()=>{
+openPage(button.dataset.url,button.dataset.title);
+});
+});
+
 function navigateToHistory(){
-const tab=currentTab();const item=tab.history[tab.index];if(!item)return;
-tab.url=item.url;tab.title=item.title;tab.query=item.title;
-if(!privateMode)saveTabs();
-renderTabs();updateNavigationButtons();
-window.open(item.url,"risExternal");
+const tab=currentTab();
+const item=tab.history[tab.index];
+if(!item)return;
+tab.url=item.url;
+tab.title=item.title;
+tab.query=item.title;
+saveTabs();
+renderTabs();
+updateNavigationButtons();
+window.open(item.url,"_blank");
 }
-function goBack(){const tab=currentTab();if(tab.index>0){tab.index--;navigateToHistory()}}
-function goForward(){const tab=currentTab();if(tab.index<(tab.history||[]).length-1){tab.index++;navigateToHistory()}}
+function goBack(){
+const tab=currentTab();
+if(tab.index>0){tab.index--;navigateToHistory()}
+}
+function goForward(){
+const tab=currentTab();
+if(tab.index<(tab.history||[]).length-1){tab.index++;navigateToHistory()}
+}
 function goHome(){
-const tab=currentTab();tab.history=[];tab.index=-1;tab.url="";tab.title="New Tab";tab.query="";
-if(!privateMode)saveTabs();
-renderTabs();document.getElementById("searchInput").value="";
+const tab=currentTab();
+tab.history=[];
+tab.index=-1;
+tab.url="";
+tab.title="New Tab";
+tab.query="";
+saveTabs();
+renderTabs();
+document.getElementById("searchInput").value="";
 updateNavigationButtons();
 }
-function refreshPage(){showHistory();showBookmarks();showDownloads();renderTabs();updateNavigationButtons()}
 function updateNavigationButtons(){
 const tab=currentTab();
 document.getElementById("backBtn").disabled=!(tab&&tab.index>0);
 document.getElementById("forwardBtn").disabled=!(tab&&tab.index<(tab.history||[]).length-1);
 }
+
+document.getElementById("backBtn").addEventListener("click",goBack);
+document.getElementById("forwardBtn").addEventListener("click",goForward);
+document.getElementById("homeBtn").addEventListener("click",goHome);
+document.getElementById("refreshBtn").addEventListener("click",()=>{
+showHistory();showBookmarks();showDownloads();renderTabs();updateNavigationButtons();
+});
+document.getElementById("saveBtn").addEventListener("click",saveBookmark);
+
 function saveBookmark(){
 if(privateMode){alert("Bookmarks are disabled in Private Session.");return}
 const tab=currentTab();
@@ -343,87 +407,137 @@ if(!tab.url){alert("First open a website to bookmark it.");return}
 if(bookmarks.some(b=>b.url===tab.url)){alert("Already bookmarked!");return}
 bookmarks.unshift({url:tab.url,title:tab.title});
 localStorage.setItem("ris-bookmarks",JSON.stringify(bookmarks));
-showBookmarks();alert("Bookmark saved!");
+showBookmarks();
+alert("Bookmark saved!");
 }
+
 function showHistory(){
-const el=document.getElementById("historyList");el.innerHTML="";
+const el=document.getElementById("historyList");
+el.innerHTML="";
 if(privateMode){
-el.innerHTML='<div class="empty">Private session: search history is not recorded.</div>';return;
+el.textContent="Private session: searches are not recorded by RIS Browser.";
+return;
 }
-if(!historyList.length){el.innerHTML='<div class="empty">No searches yet. Start searching!</div>';return}
+if(!historyList.length){
+el.innerHTML='<div class="empty">No searches yet. Start searching!</div>';
+return;
+}
 historyList.forEach(q=>{
-const row=document.createElement("div");row.className="list-item";
-const title=document.createElement("span");title.className="item-title";title.textContent=q;
-const actions=document.createElement("div");actions.className="item-actions";
-const open=document.createElement("button");open.className="small-btn";open.textContent="Search";
-open.onclick=()=>openPage(makeUrl(q),q,q);
-actions.append(open);row.append(title,actions);el.append(row);
+const row=document.createElement("div");
+row.className="list-item";
+const title=document.createElement("span");
+title.className="item-title";
+title.textContent=q;
+const actions=document.createElement("div");
+actions.className="item-actions";
+const open=document.createElement("button");
+open.type="button";
+open.className="small-btn";
+open.textContent="Search";
+open.addEventListener("click",()=>openPage(makeUrl(q),q,q));
+actions.appendChild(open);
+row.append(title,actions);
+el.appendChild(row);
 });
 }
-function clearHistory(){
+
+document.getElementById("clearHistoryBtn").addEventListener("click",()=>{
 if(privateMode){alert("Private session history is not stored.");return}
 if(!historyList.length)return;
 if(confirm("Clear all search history?")){
-historyList=[];localStorage.setItem("ris-history","[]");showHistory();
+historyList=[];
+localStorage.setItem("ris-history","[]");
+showHistory();
 }
-}
+});
+
 function showBookmarks(){
-const el=document.getElementById("bookmarkList");el.innerHTML="";
-if(!bookmarks.length){el.innerHTML='<div class="empty">No bookmarks saved yet.</div>';return}
+const el=document.getElementById("bookmarkList");
+el.innerHTML="";
+if(!bookmarks.length){
+el.innerHTML='<div class="empty">No bookmarks saved yet.</div>';
+return;
+}
 bookmarks.forEach((b,i)=>{
-const row=document.createElement("div");row.className="list-item";
-const title=document.createElement("span");title.className="item-title";title.textContent=b.title;
-const actions=document.createElement("div");actions.className="item-actions";
-const open=document.createElement("button");open.className="small-btn";open.textContent="Open";
-open.onclick=()=>openPage(b.url,b.title);
-const del=document.createElement("button");del.className="small-btn";del.textContent="Delete";
-del.onclick=()=>{
-bookmarks.splice(i,1);localStorage.setItem("ris-bookmarks",JSON.stringify(bookmarks));showBookmarks();
-};
-actions.append(open,del);row.append(title,actions);el.append(row);
+const row=document.createElement("div");
+row.className="list-item";
+const title=document.createElement("span");
+title.className="item-title";
+title.textContent=b.title;
+const actions=document.createElement("div");
+actions.className="item-actions";
+const open=document.createElement("button");
+open.type="button";
+open.className="small-btn";
+open.textContent="Open";
+open.addEventListener("click",()=>openPage(b.url,b.title));
+const del=document.createElement("button");
+del.type="button";
+del.className="small-btn";
+del.textContent="Delete";
+del.addEventListener("click",()=>{
+bookmarks.splice(i,1);
+localStorage.setItem("ris-bookmarks",JSON.stringify(bookmarks));
+showBookmarks();
+});
+actions.append(open,del);
+row.append(title,actions);
+el.appendChild(row);
 });
 }
-function clearBookmarks(){
+
+document.getElementById("clearBookmarksBtn").addEventListener("click",()=>{
 if(privateMode){alert("Bookmarks are disabled in Private Session.");return}
 if(!bookmarks.length)return;
 if(confirm("Delete all bookmarks?")){
-bookmarks=[];localStorage.setItem("ris-bookmarks","[]");showBookmarks();
+bookmarks=[];
+localStorage.setItem("ris-bookmarks","[]");
+showBookmarks();
 }
-}
+});
 
-/* Download Manager */
-function addDownload(e){
+/* DOWNLOAD MANAGER */
+document.getElementById("downloadForm").addEventListener("submit",function(e){
 e.preventDefault();
 const input=document.getElementById("downloadInput");
 const url=input.value.trim();
 if(!url)return;
-if(!/^https?:\/\//i.test(url)){alert("Enter a valid http or https link.");return}
-if(downloads.some(d=>d.url===url)){alert("This link is already in your Download Manager.");return}
-downloads.unshift({url:url,name:decodeURIComponent(url.split("/").pop().split("?")[0])||"Download",added:Date.now()});
+if(!/^https?:\/\//i.test(url)){
+alert("Enter a valid HTTP or HTTPS link.");
+return;
+}
+if(downloads.some(d=>d.url===url)){
+alert("This link is already in your Download Manager.");
+return;
+}
+let name="Download";
+try{
+name=decodeURIComponent(url.split("/").pop().split("?")[0])||"Download";
+}catch(e){}
+downloads.unshift({url:url,name:name});
 downloads=downloads.slice(0,50);
 localStorage.setItem("ris-downloads",JSON.stringify(downloads));
-input.value="";showDownloads();
-}
-function startDownload(url){
-const a=document.createElement("a");
-a.href=url;a.target="_blank";a.rel="noopener";
-a.download="";
-document.body.appendChild(a);a.click();a.remove();
-}
+input.value="";
+showDownloads();
+});
+
 function showDownloads(){
-const el=document.getElementById("downloadList");el.innerHTML="";
-if(!downloads.length){el.innerHTML='<div class="empty">No download links added yet.</div>';return}
+const el=document.getElementById("downloadList");
+el.innerHTML="";
+if(!downloads.length){
+el.innerHTML='<div class="empty">No download links added yet.</div>';
+return;
+}
 downloads.forEach((d,i)=>{
-const row=document.createElement("div");row.className="list-item";
-const title=document.createElement("span");title.className="item-title";
-title.textContent=d.name||d.url;
+const row=document.createElement("div");
+row.className="list-item";
+const title=document.createElement("span");
+title.className="item-title";
+title.textContent=d.name||"Download";
 title.title=d.url;
-const actions=document.createElement("div");actions.className="item-actions";
-const get=document.createElement("button");get.className="small-btn";get.textContent="Download";
-get.onclick=()=>startDownload(d.url);
-const del=document.createElement("button");del.className="small-btn";del.textContent="Delete";
-del.onclick=()=>{
-downloads.splice(i,1);
-localStorage.setItem("ris-downloads",JSON.stringify(downloads));showDownloads();
-};
-actions.append(get,del);row.append(title,acti
+const actions=document.createElement("div");
+actions.className="item-actions";
+const get=document.createElement("button");
+get.type="button";
+get.className="small-btn";
+get.textCont
