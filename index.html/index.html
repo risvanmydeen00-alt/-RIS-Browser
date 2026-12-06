@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIS Browser</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #202b3c;
+}
+
+header {
+  padding: 25px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: #2878ef;
+}
+
+main {
+  max-width: 600px;
+  margin: 70px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 25px;
+}
+
+.search {
+  display: flex;
+  background: white;
+  border-radius: 30px;
+  padding: 6px;
+  box-shadow: 0 3px 15px #00000012;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 14px;
+  font-size: 16px;
+  background: transparent;
+}
+
+button {
+  border: none;
+  background: #2878ef;
+  color: white;
+  border-radius: 25px;
+  padding: 12px 20px;
+  font-size: 15px;
+}
+
+p {
+  color: #8491a5;
+}
+
+.footer {
+  margin-top: 50px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🌐 RIS Browser</header>
+
+<main>
+  <h2>Welcome to RIS Browser</h2>
+
+  <p>Search anything. Explore everything.</p>
+
+  <form class="search" action="https://www.google.com/search">
+    <input
+      type="text"
+      name="q"
+      placeholder="Search or enter website"
+      required
+    >
+    <button type="submit">Go</button>
+  </form>
+
+  <div class="footer">
+    Your Internet. Your Control.
+  </div>
+</main>
+
+</body>
+</html>
