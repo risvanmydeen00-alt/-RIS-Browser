@@ -18,13 +18,20 @@ header{height:70px;display:flex;align-items:center;justify-content:space-between
 .tabs-area{display:flex;align-items:center;gap:7px;padding:12px 5%;background:#e8eef8;overflow-x:auto}
 .dark .tabs-area{background:#151f34}
 .tabs{display:flex;gap:7px;overflow-x:auto;flex:1}
-.tab{display:flex;align-items:center;gap:12px;min-width:115px;max-width:190px;padding:11px 13px;background:#fff;border-radius:10px 10px 0 0;color:#52617b;border:1px solid #dce4f0;cursor:pointer;font-size:13px}
+.tab{display:flex;align-items:center;gap:12px;min-width:115px;max-width:190px;padding:11px 13px;background:white;border-radius:10px 10px 0 0;color:#52617b;border:1px solid #dce4f0;cursor:pointer;font-size:13px}
 .dark .tab{background:#202e49;color:#cbd5e8;border-color:#34425c}
 .tab.active{background:#2878ef;color:white;border-color:#2878ef}
 .tab-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .close-tab{font-size:17px;line-height:1;opacity:.8}
 .add-tab{flex-shrink:0;border:0;background:#2878ef;color:white;border-radius:10px;width:38px;height:38px;font-size:23px;cursor:pointer}
-main{max-width:760px;margin:65px auto 45px;padding:20px;text-align:center}
+.navbar{display:flex;gap:9px;align-items:center;padding:13px 5%;background:white;border-bottom:1px solid #e5eaf3}
+.dark .navbar{background:#19243b;border-color:#34425c}
+.navbtn{border:0;background:#edf3fc;color:#2878ef;border-radius:10px;width:40px;height:40px;font-size:19px;cursor:pointer}
+.dark .navbtn{background:#263652;color:#fff}
+.bookmark-btn{background:#fff3d8;color:#c58b16}
+.address{flex:1;min-width:0;padding:12px 15px;border:1px solid #e1e8f2;border-radius:25px;background:#f7f9fd;color:#64748b;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dark .address{background:#202e49;color:#cbd5e8;border-color:#34425c}
+main{max-width:760px;margin:55px auto 45px;padding:20px;text-align:center}
 .greeting{font-size:14px;color:#8290a8;margin-bottom:18px}
 h1{font-size:44px;margin-bottom:12px}
 h1 span{color:#2878ef}
@@ -40,22 +47,24 @@ h1 span{color:#2878ef}
 .dark .shortcut,.dark .history{background:#202e49;border-color:#34425c}
 .icon{font-size:27px;margin-bottom:10px}
 .shortcut p{font-size:13px;font-weight:600}
-.history{background:white;border:1px solid #e8edf5;border-radius:15px;padding:15px}
-.history-item{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #e9edf3;gap:10px}
-.history-item:last-child{border:0}
-.history-item button{border:0;background:transparent;color:#2878ef;font-size:14px;cursor:pointer}
+.history,.bookmarks{background:white;border:1px solid #e8edf5;border-radius:15px;padding:15px}
+.history-item,.bookmark-item{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #e9edf3;gap:10px}
+.history-item:last-child,.bookmark-item:last-child{border:0}
+.history-item button,.bookmark-item button{border:0;background:transparent;color:#2878ef;font-size:14px;cursor:pointer}
 .clear{border:0;background:#fff0f0;color:#d44;padding:8px 12px;border-radius:10px;cursor:pointer}
 .empty{color:#8995a8;text-align:center;padding:20px;font-size:14px}
 .info{margin-top:50px;color:#96a2b6;font-size:12px}
 footer{text-align:center;padding:25px;color:#98a4b6;font-size:12px}
 @media(max-width:500px){
-main{margin-top:45px}
+main{margin-top:40px}
 h1{font-size:35px}
 .shortcuts{gap:8px}
 .shortcut{padding:17px 4px}
 .shortcut p{font-size:11px}
-.tabs-area{padding:10px 3%}
+.tabs-area,.navbar{padding-left:3%;padding-right:3%}
 .tab{min-width:105px}
+.navbar{gap:5px}
+.navbtn{width:35px;height:38px}
 }
 </style>
 </head>
@@ -68,7 +77,16 @@ h1{font-size:35px}
 
 <div class="tabs-area">
 <div class="tabs" id="tabs"></div>
-<button class="add-tab" onclick="newTab()" title="New Tab">+</button>
+<button class="add-tab" onclick="newTab()">+</button>
+</div>
+
+<div class="navbar">
+<button class="navbtn" onclick="goBack()" title="Back">⬅️</button>
+<button class="navbtn" onclick="goForward()" title="Forward">➡️</button>
+<button class="navbtn" onclick="goHome()" title="Home">🏠</button>
+<button class="navbtn" onclick="refreshPage()" title="Refresh">🔄</button>
+<div class="address" id="address">🌐 New Tab</div>
+<button class="navbtn bookmark-btn" onclick="addBookmark()" title="Bookmark">🔖</button>
 </div>
 
 <main>
@@ -97,6 +115,14 @@ h1{font-size:35px}
 
 <div class="section">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+<h3>🔖 Bookmarks</h3>
+<button class="clear" onclick="clearBookmarks()">Clear all</button>
+</div>
+<div class="bookmarks" id="bookmarks"></div>
+</div>
+
+<div class="section">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
 <h3>🕘 Search History</h3>
 <button class="clear" onclick="clearHistory()">Clear all</button>
 </div>
@@ -115,18 +141,20 @@ let nextId=2;
 
 function loadTabs(){
 try{
-const saved=JSON.parse(localStorage.getItem("ris-tabs")||"null");
+let saved=JSON.parse(localStorage.getItem("ris-tabs")||"null");
 if(Array.isArray(saved)&&saved.length){
 tabs=saved;
 activeTab=Number(localStorage.getItem("ris-active-tab"))||tabs[0].id;
 nextId=Math.max(...tabs.map(t=>t.id))+1;
 if(!tabs.some(t=>t.id===activeTab))activeTab=tabs[0].id;
-}else{
-tabs=[{id:1,title:"New Tab",query:""}];
-}
+}else tabs=[{id:1,title:"New Tab",query:"",url:"",history:[],index:-1}];
 }catch(e){
-tabs=[{id:1,title:"New Tab",query:""}];
+tabs=[{id:1,title:"New Tab",query:"",url:"",history:[],index:-1}];
 }
+tabs.forEach(t=>{
+if(!Array.isArray(t.history))t.history=[];
+if(typeof t.index!=="number")t.index=-1;
+});
 }
 
 function saveTabs(){
@@ -134,56 +162,173 @@ localStorage.setItem("ris-tabs",JSON.stringify(tabs));
 localStorage.setItem("ris-active-tab",String(activeTab));
 }
 
+function currentTab(){
+return tabs.find(t=>t.id===activeTab);
+}
+
 function renderTabs(){
-const box=document.getElementById("tabs");
-box.innerHTML=tabs.map(t=>
-'<div class="tab '+(t.id===activeTab?'active':'')+'" onclick="switchTab('+t.id+')">'+
-'<span class="tab-name">🌐 '+escapeHTML(t.title)+'</span>'+
-'<span class="close-tab" onclick="closeTab(event,'+t.id+')">×</span>'+
-'</div>'
+document.getElementById("tabs").innerHTML=tabs.map(t=>
+'<div class="tab '+(t.id===activeTab?'active':'')+'" onclick="switchTab('+t.id+')"><span class="tab-name">🌐 '+escapeHTML(t.title)+'</span><span class="close-tab" onclick="closeTab(event,'+t.id+')">×</span></div>'
 ).join("");
+updateAddress();
+}
+
+function updateAddress(){
+let t=currentTab();
+document.getElementById("address").textContent=t&&t.url?t.url:"🌐 New Tab";
 }
 
 function newTab(){
-const id=nextId++;
-tabs.push({id:id,title:"New Tab",query:""});
+let id=nextId++;
+tabs.push({id,title:"New Tab",query:"",url:"",history:[],index:-1});
 activeTab=id;
 saveTabs();
 renderTabs();
 document.getElementById("query").value="";
-document.getElementById("query").focus();
 }
 
 function switchTab(id){
 activeTab=id;
 saveTabs();
 renderTabs();
-const tab=tabs.find(t=>t.id===id);
-document.getElementById("query").value=tab?tab.query:"";
+let t=currentTab();
+document.getElementById("query").value=t?t.query:"";
 }
 
 function closeTab(e,id){
 e.stopPropagation();
 if(tabs.length===1){
-tabs[0]={id:tabs[0].id,title:"New Tab",query:""};
+tabs[0]={id:tabs[0].id,title:"New Tab",query:"",url:"",history:[],index:-1};
 activeTab=tabs[0].id;
 }else{
-const index=tabs.findIndex(t=>t.id===id);
+let index=tabs.findIndex(t=>t.id===id);
 tabs=tabs.filter(t=>t.id!==id);
-if(activeTab===id){
-activeTab=tabs[Math.max(0,index-1)].id;
-}
+if(activeTab===id)activeTab=tabs[Math.max(0,index-1)].id;
 }
 saveTabs();
 renderTabs();
-const tab=tabs.find(t=>t.id===activeTab);
-document.getElementById("query").value=tab?tab.query:"";
+document.getElementById("query").value=currentTab().query||"";
+}
+
+function recordPage(url,title){
+let t=currentTab();
+if(!t)return;
+t.history=t.history.slice(0,t.index+1);
+t.history.push({url,title});
+t.index=t.history.length-1;
+t.url=url;
+t.title=title.length>16?title.slice(0,16)+"…":title;
+t.query=title;
+saveTabs();
+renderTabs();
+}
+
+function openPage(url,title){
+recordPage(url,title);
+window.open(url,"_blank");
+}
+
+function searchWeb(e){
+e.preventDefault();
+let q=document.getElementById("query").value.trim();
+if(!q)return;
+saveHistory(q);
+let url;
+if(/^https?:\/\//i.test(q))url=q;
+else if(/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(q))url="https://"+q;
+else url="https://www.google.com/search?q="+encodeURIComponent(q);
+openPage(url,q);
+showHistory();
+}
+
+function goBack(){
+let t=currentTab();
+if(!t||t.index<=0){alert("No previous page in this tab.");return;}
+t.index--;
+let p=t.history[t.index];
+t.url=p.url;t.title=p.title;
+saveTabs();renderTabs();
+window.open(p.url,"_blank");
+}
+
+function goForward(){
+let t=currentTab();
+if(!t||t.index>=t.history.length-1){alert("No next page in this tab.");return;}
+t.index++;
+let p=t.history[t.index];
+t.url=p.url;t.title=p.title;
+saveTabs();renderTabs();
+window.open(p.url,"_blank");
+}
+
+function goHome(){
+let t=currentTab();
+if(!t)return;
+t.url="";t.title="New Tab";t.query="";
+t.history=[];t.index=-1;
+saveTabs();renderTabs();
+document.getElementById("query").value="";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function refreshPage(){
+showHistory();
+renderTabs();
+}
+
+function getBookmarks(){
+try{
+let b=JSON.parse(localStorage.getItem("ris-bookmarks")||"[]");
+return Array.isArray(b)?b:[];
+}catch(e){return [];}
+}
+
+function addBookmark(){
+let t=currentTab();
+if(!t||!t.url){alert("Search or open a website first.");return;}
+let b=getBookmarks();
+if(b.some(x=>x.url===t.url)){alert("Already bookmarked!");return;}
+b.unshift({url:t.url,title:t.title});
+localStorage.setItem("ris-bookmarks",JSON.stringify(b));
+showBookmarks();
+alert("Bookmark saved!");
+}
+
+function showBookmarks(){
+let b=getBookmarks();
+let box=document.getElementById("bookmarks");
+if(!b.length){
+box.innerHTML='<div class="empty">No bookmarks yet. Save your favourite websites!</div>';
+return;
+}
+box.innerHTML=b.map((x,i)=>
+'<div class="bookmark-item"><span>🔖 '+escapeHTML(x.title)+'</span><button onclick="openBookmark('+i+')">Open ↗</button><button onclick="deleteBookmark('+i+')">✕</button></div>'
+).join("");
+}
+
+function openBookmark(i){
+let b=getBookmarks();
+if(b[i])openPage(b[i].url,b[i].title);
+}
+
+function deleteBookmark(i){
+let b=getBookmarks();
+b.splice(i,1);
+localStorage.setItem("ris-bookmarks",JSON.stringify(b));
+showBookmarks();
+}
+
+function clearBookmarks(){
+if(confirm("Clear all bookmarks?")){
+localStorage.removeItem("ris-bookmarks");
+showBookmarks();
+}
 }
 
 function getHistory(){
 try{
-const data=JSON.parse(localStorage.getItem("ris-history")||"[]");
-return Array.isArray(data)?data:[];
+let h=JSON.parse(localStorage.getItem("ris-history")||"[]");
+return Array.isArray(h)?h:[];
 }catch(e){return [];}
 }
 
@@ -193,39 +338,9 @@ h.unshift(q);
 localStorage.setItem("ris-history",JSON.stringify(h.slice(0,20)));
 }
 
-function searchWeb(e){
-e.preventDefault();
-const q=document.getElementById("query").value.trim();
-if(!q)return;
-
-const tab=tabs.find(t=>t.id===activeTab);
-if(tab){
-tab.query=q;
-tab.title=q.length>16?q.slice(0,16)+"…":q;
-}
-saveTabs();
-renderTabs();
-saveHistory(q);
-showHistory();
-
-let url;
-if(/^https?:\/\//i.test(q)){
-url=q;
-}else if(/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(q)){
-url="https://"+q;
-}else{
-url="https://www.google.com/search?q="+encodeURIComponent(q);
-}
-
-const opened=window.open(url,"_blank");
-if(!opened){
-alert("Your browser blocked the new tab. Please allow pop-ups for this site and try again.");
-}
-}
-
 function showHistory(){
-const h=getHistory();
-const box=document.getElementById("history");
+let h=getHistory();
+let box=document.getElementById("history");
 if(!h.length){
 box.innerHTML='<div class="empty">No searches yet. Start searching!</div>';
 return;
@@ -235,14 +350,8 @@ box.innerHTML=h.map((x,i)=>
 ).join("");
 }
 
-function escapeHTML(s){
-return s.replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-}
-
 function repeatSearch(i){
-const h=getHistory();
+let h=getHistory();
 if(h[i]){
 document.getElementById("query").value=h[i];
 document.querySelector(".search").requestSubmit();
@@ -256,9 +365,15 @@ showHistory();
 }
 }
 
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
 function toggleTheme(){
 document.body.classList.toggle("dark");
-const dark=document.body.classList.contains("dark");
+let dark=document.body.classList.contains("dark");
 document.getElementById("theme").textContent=dark?"☀️":"🌙";
 localStorage.setItem("ris-theme",dark?"dark":"light");
 }
@@ -274,11 +389,13 @@ loadTabs();
 renderTabs();
 loadTheme();
 showHistory();
+showBookmarks();
 
-window.addEventListener("pageshow",showHistory);
-window.addEventListener("focus",showHistory);
-document.addEventListener("visibilitychange",()=>{
-if(!document.hidden)showHistory();
+window.addEventListener("pageshow",()=>{
+showHistory();showBookmarks();renderTabs();
+});
+window.addEventListener("focus",()=>{
+showHistory();showBookmarks();
 });
 </script>
 </body>
