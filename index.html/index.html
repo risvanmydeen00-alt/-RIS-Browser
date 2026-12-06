@@ -28,6 +28,7 @@ header{height:70px;display:flex;align-items:center;justify-content:space-between
 .dark .navbar{background:#19243b;border-color:#34425c}
 .navbtn{border:0;background:#edf3fc;color:#2878ef;border-radius:10px;width:40px;height:40px;font-size:19px;cursor:pointer}
 .dark .navbtn{background:#263652;color:#fff}
+.navbtn:disabled{opacity:.35;cursor:not-allowed}
 .bookmark-btn{background:#fff3d8;color:#c58b16}
 .address{flex:1;min-width:0;padding:12px 15px;border:1px solid #e1e8f2;border-radius:25px;background:#f7f9fd;color:#64748b;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dark .address{background:#202e49;color:#cbd5e8;border-color:#34425c}
@@ -44,7 +45,7 @@ h1 span{color:#2878ef}
 .section h3{font-size:16px;margin-bottom:20px}
 .shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
 .shortcut{text-decoration:none;color:inherit;background:white;padding:20px 8px;border-radius:18px;border:1px solid #e8edf5;text-align:center}
-.dark .shortcut,.dark .history{background:#202e49;border-color:#34425c}
+.dark .shortcut,.dark .history,.dark .bookmarks{background:#202e49;border-color:#34425c}
 .icon{font-size:27px;margin-bottom:10px}
 .shortcut p{font-size:13px;font-weight:600}
 .history,.bookmarks{background:white;border:1px solid #e8edf5;border-radius:15px;padding:15px}
@@ -81,8 +82,8 @@ h1{font-size:35px}
 </div>
 
 <div class="navbar">
-<button class="navbtn" onclick="goBack()" title="Back">⬅️</button>
-<button class="navbtn" onclick="goForward()" title="Forward">➡️</button>
+<button class="navbtn" id="backBtn" onclick="goBack()" title="Back">⬅️</button>
+<button class="navbtn" id="forwardBtn" onclick="goForward()" title="Forward">➡️</button>
 <button class="navbtn" onclick="goHome()" title="Home">🏠</button>
 <button class="navbtn" onclick="refreshPage()" title="Refresh">🔄</button>
 <div class="address" id="address">🌐 New Tab</div>
@@ -102,14 +103,14 @@ h1{font-size:35px}
 <div class="section">
 <h3>⚡ Quick Access</h3>
 <div class="shortcuts">
-<a class="shortcut" href="https://www.google.com" target="_blank"><div class="icon">🔍</div><p>Google</p></a>
-<a class="shortcut" href="https://www.youtube.com" target="_blank"><div class="icon">▶️</div><p>YouTube</p></a>
-<a class="shortcut" href="https://www.instagram.com" target="_blank"><div class="icon">📸</div><p>Instagram</p></a>
-<a class="shortcut" href="https://www.facebook.com" target="_blank"><div class="icon">👥</div><p>Facebook</p></a>
-<a class="shortcut" href="https://www.wikipedia.org" target="_blank"><div class="icon">📚</div><p>Wikipedia</p></a>
-<a class="shortcut" href="https://www.google.com/maps" target="_blank"><div class="icon">🗺️</div><p>Maps</p></a>
-<a class="shortcut" href="https://mail.google.com" target="_blank"><div class="icon">✉️</div><p>Gmail</p></a>
-<a class="shortcut" href="https://github.com" target="_blank"><div class="icon">💻</div><p>GitHub</p></a>
+<a class="shortcut" href="https://www.google.com" target="risExternal"><div class="icon">🔍</div><p>Google</p></a>
+<a class="shortcut" href="https://www.youtube.com" target="risExternal"><div class="icon">▶️</div><p>YouTube</p></a>
+<a class="shortcut" href="https://www.instagram.com" target="risExternal"><div class="icon">📸</div><p>Instagram</p></a>
+<a class="shortcut" href="https://www.facebook.com" target="risExternal"><div class="icon">👥</div><p>Facebook</p></a>
+<a class="shortcut" href="https://www.wikipedia.org" target="risExternal"><div class="icon">📚</div><p>Wikipedia</p></a>
+<a class="shortcut" href="https://www.google.com/maps" target="risExternal"><div class="icon">🗺️</div><p>Maps</p></a>
+<a class="shortcut" href="https://mail.google.com" target="risExternal"><div class="icon">✉️</div><p>Gmail</p></a>
+<a class="shortcut" href="https://github.com" target="risExternal"><div class="icon">💻</div><p>GitHub</p></a>
 </div>
 </div>
 
@@ -145,9 +146,11 @@ let saved=JSON.parse(localStorage.getItem("ris-tabs")||"null");
 if(Array.isArray(saved)&&saved.length){
 tabs=saved;
 activeTab=Number(localStorage.getItem("ris-active-tab"))||tabs[0].id;
-nextId=Math.max(...tabs.map(t=>t.id))+1;
+nextId=Math.max(...tabs.map(t=>Number(t.id)||0))+1;
 if(!tabs.some(t=>t.id===activeTab))activeTab=tabs[0].id;
-}else tabs=[{id:1,title:"New Tab",query:"",url:"",history:[],index:-1}];
+}else{
+tabs=[{id:1,title:"New Tab",query:"",url:"",history:[],index:-1}];
+}
 }catch(e){
 tabs=[{id:1,title:"New Tab",query:"",url:"",history:[],index:-1}];
 }
@@ -171,11 +174,18 @@ document.getElementById("tabs").innerHTML=tabs.map(t=>
 '<div class="tab '+(t.id===activeTab?'active':'')+'" onclick="switchTab('+t.id+')"><span class="tab-name">🌐 '+escapeHTML(t.title)+'</span><span class="close-tab" onclick="closeTab(event,'+t.id+')">×</span></div>'
 ).join("");
 updateAddress();
+updateNavigationButtons();
 }
 
 function updateAddress(){
 let t=currentTab();
 document.getElementById("address").textContent=t&&t.url?t.url:"🌐 New Tab";
+}
+
+function updateNavigationButtons(){
+let t=currentTab();
+document.getElementById("backBtn").disabled=!t||t.index<=0;
+document.getElementById("forwardBtn").disabled=!t||t.index<0||t.index>=t.history.length-1;
 }
 
 function newTab(){
@@ -214,7 +224,7 @@ function recordPage(url,title){
 let t=currentTab();
 if(!t)return;
 t.history=t.history.slice(0,t.index+1);
-t.history.push({url,title});
+t.history.push({url:url,title:title});
 t.index=t.history.length-1;
 t.url=url;
 t.title=title.length>16?title.slice(0,16)+"…":title;
@@ -225,7 +235,7 @@ renderTabs();
 
 function openPage(url,title){
 recordPage(url,title);
-window.open(url,"_blank");
+window.open(url,"risExternal");
 }
 
 function searchWeb(e){
@@ -241,38 +251,50 @@ openPage(url,q);
 showHistory();
 }
 
+function navigateToHistory(){
+let t=currentTab();
+if(!t||t.index<0)return;
+let p=t.history[t.index];
+t.url=p.url;
+t.title=p.title.length>16?p.title.slice(0,16)+"…":p.title;
+t.query=p.title;
+saveTabs();
+renderTabs();
+document.getElementById("query").value=p.title;
+window.open(p.url,"risExternal");
+}
+
 function goBack(){
 let t=currentTab();
-if(!t||t.index<=0){alert("No previous page in this tab.");return;}
+if(!t||t.index<=0)return;
 t.index--;
-let p=t.history[t.index];
-t.url=p.url;t.title=p.title;
-saveTabs();renderTabs();
-window.open(p.url,"_blank");
+navigateToHistory();
 }
 
 function goForward(){
 let t=currentTab();
-if(!t||t.index>=t.history.length-1){alert("No next page in this tab.");return;}
+if(!t||t.index>=t.history.length-1)return;
 t.index++;
-let p=t.history[t.index];
-t.url=p.url;t.title=p.title;
-saveTabs();renderTabs();
-window.open(p.url,"_blank");
+navigateToHistory();
 }
 
 function goHome(){
 let t=currentTab();
 if(!t)return;
-t.url="";t.title="New Tab";t.query="";
-t.history=[];t.index=-1;
-saveTabs();renderTabs();
+t.url="";
+t.title="New Tab";
+t.query="";
+t.history=[];
+t.index=-1;
+saveTabs();
+renderTabs();
 document.getElementById("query").value="";
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function refreshPage(){
 showHistory();
+showBookmarks();
 renderTabs();
 }
 
@@ -392,10 +414,13 @@ showHistory();
 showBookmarks();
 
 window.addEventListener("pageshow",()=>{
-showHistory();showBookmarks();renderTabs();
+showHistory();
+showBookmarks();
+renderTabs();
 });
 window.addEventListener("focus",()=>{
-showHistory();showBookmarks();
+showHistory();
+showBookmarks();
 });
 </script>
 </body>
