@@ -5,294 +5,127 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101a35">
 <title>RIS Browser</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
-font-family:Arial,sans-serif;
-background:#f3f6fc;
-color:#18233c;
-min-height:100vh;
-transition:.3s;
-}
-
-body.dark{
-background:#10182b;
-color:white;
-}
-
-header{
-height:75px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 7%;
-background:white;
-box-shadow:0 3px 20px #00000008;
-}
-
+body{font-family:Arial,sans-serif;background:#f3f6fc;color:#18233c;min-height:100vh;transition:.3s}
+body.dark{background:#10182b;color:white}
+header{height:75px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:white;box-shadow:0 3px 20px #00000008}
 .dark header{background:#19243b}
-
-.logo{
-font-size:25px;
-font-weight:800;
-color:#2878ef;
-}
-
+.logo{font-size:25px;font-weight:800;color:#2878ef}
 .logo span{color:#18233c}
 .dark .logo span{color:white}
-
-.theme{
-border:0;
-background:#eaf1ff;
-border-radius:50%;
-width:42px;
-height:42px;
-font-size:20px;
-cursor:pointer;
-}
-
-main{
-max-width:760px;
-margin:105px auto 50px;
-padding:20px;
-text-align:center;
-}
-
-.greeting{
-font-size:14px;
-color:#8290a8;
-margin-bottom:18px;
-}
-
-h1{
-font-size:44px;
-margin-bottom:12px;
-}
-
+.theme{border:0;background:#eaf1ff;border-radius:50%;width:42px;height:42px;font-size:20px}
+main{max-width:760px;margin:90px auto 50px;padding:20px;text-align:center}
+.greeting{font-size:14px;color:#8290a8;margin-bottom:18px}
+h1{font-size:44px;margin-bottom:12px}
 h1 span{color:#2878ef}
-
-.subtitle{
-color:#8290a8;
-margin-bottom:38px;
-font-size:15px;
-}
-
-.search{
-display:flex;
-padding:8px;
-background:white;
-border-radius:50px;
-box-shadow:0 8px 35px #1d4c9915;
-border:1px solid #e5eaf3;
-}
-
-.dark .search{
-background:#202e49;
-border-color:#34425c;
-}
-
-.search input{
-flex:1;
-min-width:0;
-border:0;
-outline:0;
-background:transparent;
-padding:14px 18px;
-font-size:16px;
-color:inherit;
-}
-
-.search button{
-border:0;
-background:#2878ef;
-color:white;
-padding:0 27px;
-border-radius:35px;
-font-size:15px;
-font-weight:bold;
-cursor:pointer;
-}
-
-.section{
-margin-top:55px;
-text-align:left;
-}
-
-.section h3{
-font-size:16px;
-margin-bottom:22px;
-}
-
-.shortcuts{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:15px;
-}
-
-.shortcut{
-text-decoration:none;
-color:inherit;
-background:white;
-padding:22px 8px;
-border-radius:18px;
-border:1px solid #e8edf5;
-transition:.2s;
-}
-
-.dark .shortcut{
-background:#202e49;
-border-color:#34425c;
-}
-
-.shortcut:active{transform:scale(.95)}
-
-.shortcut .icon{
-font-size:29px;
-margin-bottom:12px;
-}
-
-.shortcut p{
-font-size:13px;
-font-weight:600;
-}
-
-.info{
-margin-top:65px;
-color:#96a2b6;
-font-size:12px;
-}
-
-footer{
-text-align:center;
-padding:25px;
-color:#98a4b6;
-font-size:12px;
-}
-
-@media(max-width:500px){
-main{margin-top:85px}
-h1{font-size:35px}
-.shortcuts{grid-template-columns:repeat(4,1fr);gap:9px}
-.shortcut{padding:18px 4px}
-.shortcut .icon{font-size:25px}
-.shortcut p{font-size:11px}
-}
+.subtitle{color:#8290a8;margin-bottom:38px;font-size:15px}
+.search{display:flex;padding:8px;background:white;border-radius:50px;box-shadow:0 8px 35px #1d4c9915;border:1px solid #e5eaf3}
+.dark .search{background:#202e49;border-color:#34425c}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:14px 18px;font-size:16px;color:inherit}
+.search button{border:0;background:#2878ef;color:white;padding:0 22px;border-radius:35px;font-size:15px;font-weight:bold}
+.section{margin-top:45px;text-align:left}
+.section h3{font-size:16px;margin-bottom:20px}
+.shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.shortcut{text-decoration:none;color:inherit;background:white;padding:20px 8px;border-radius:18px;border:1px solid #e8edf5;text-align:center}
+.dark .shortcut,.dark .history{background:#202e49;border-color:#34425c}
+.icon{font-size:27px;margin-bottom:10px}
+.shortcut p{font-size:13px;font-weight:600}
+.history{background:white;border:1px solid #e8edf5;border-radius:15px;padding:15px}
+.history-item{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #e9edf3;gap:10px}
+.history-item:last-child{border:0}
+.history-item button{border:0;background:transparent;color:#2878ef;font-size:14px}
+.clear{border:0;background:#fff0f0;color:#d44;padding:8px 12px;border-radius:10px}
+.empty{color:#8995a8;text-align:center;padding:20px;font-size:14px}
+.info{margin-top:55px;color:#96a2b6;font-size:12px}
+footer{text-align:center;padding:25px;color:#98a4b6;font-size:12px}
+@media(max-width:500px){main{margin-top:75px}h1{font-size:35px}.shortcuts{gap:8px}.shortcut{padding:17px 4px}.shortcut p{font-size:11px}}
 </style>
 </head>
-
 <body>
-
 <header>
 <div class="logo">🌐 RIS <span>Browser</span></div>
 <button class="theme" onclick="toggleTheme()" id="theme">🌙</button>
 </header>
-
 <main>
-
 <div class="greeting">WELCOME TO YOUR PERSONAL BROWSER</div>
-
 <h1>Explore <span>Everything.</span></h1>
-
-<div class="subtitle">
-A simple, fast and beautiful browsing experience.
-</div>
-
+<div class="subtitle">A simple, fast and beautiful browsing experience.</div>
 <form class="search" onsubmit="searchWeb(event)">
-<input id="query" type="text"
-placeholder="Search Google or enter a website..."
-autocomplete="off" required>
+<input id="query" placeholder="Search Google or enter a website..." autocomplete="off" required>
 <button type="submit">Search ↗</button>
 </form>
 
 <div class="section">
 <h3>⚡ Quick Access</h3>
-
 <div class="shortcuts">
-
-<a class="shortcut" href="https://www.google.com">
-<div class="icon">🔍</div><p>Google</p>
-</a>
-
-<a class="shortcut" href="https://www.youtube.com">
-<div class="icon">▶️</div><p>YouTube</p>
-</a>
-
-<a class="shortcut" href="https://www.instagram.com">
-<div class="icon">📸</div><p>Instagram</p>
-</a>
-
-<a class="shortcut" href="https://www.facebook.com">
-<div class="icon">👥</div><p>Facebook</p>
-</a>
-
-<a class="shortcut" href="https://www.wikipedia.org">
-<div class="icon">📚</div><p>Wikipedia</p>
-</a>
-
-<a class="shortcut" href="https://www.google.com/maps">
-<div class="icon">🗺️</div><p>Maps</p>
-</a>
-
-<a class="shortcut" href="https://mail.google.com">
-<div class="icon">✉️</div><p>Gmail</p>
-</a>
-
-<a class="shortcut" href="https://www.github.com">
-<div class="icon">💻</div><p>GitHub</p>
-</a>
-
+<a class="shortcut" href="https://www.google.com"><div class="icon">🔍</div><p>Google</p></a>
+<a class="shortcut" href="https://www.youtube.com"><div class="icon">▶️</div><p>YouTube</p></a>
+<a class="shortcut" href="https://www.instagram.com"><div class="icon">📸</div><p>Instagram</p></a>
+<a class="shortcut" href="https://www.facebook.com"><div class="icon">👥</div><p>Facebook</p></a>
+<a class="shortcut" href="https://www.wikipedia.org"><div class="icon">📚</div><p>Wikipedia</p></a>
+<a class="shortcut" href="https://www.google.com/maps"><div class="icon">🗺️</div><p>Maps</p></a>
+<a class="shortcut" href="https://mail.google.com"><div class="icon">✉️</div><p>Gmail</p></a>
+<a class="shortcut" href="https://github.com"><div class="icon">💻</div><p>GitHub</p></a>
 </div>
 </div>
 
-<div class="info">
-YOUR INTERNET. YOUR CONTROL.
+<div class="section">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+<h3>🕘 Search History</h3>
+<button class="clear" onclick="clearHistory()">Clear all</button>
+</div>
+<div class="history" id="history"></div>
 </div>
 
+<div class="info">YOUR INTERNET. YOUR CONTROL.</div>
 </main>
-
-<footer>
-© 2026 RIS Browser · Made with ❤️
-</footer>
-
+<footer>© 2026 RIS Browser · Made with ❤️</footer>
 <script>
-function searchWeb(event){
-event.preventDefault();
-
+function searchWeb(e){
+e.preventDefault();
 let q=document.getElementById("query").value.trim();
-
 if(!q)return;
-
+let history=JSON.parse(localStorage.getItem("ris-history")||"[]");
+history=history.filter(x=>x!==q);
+history.unshift(q);
+localStorage.setItem("ris-history",JSON.stringify(history.slice(0,20)));
 let url;
-
-if(/^https?:\/\//i.test(q)){
-url=q;
-}else if(/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(q)){
-url="https://"+q;
-}else{
-url="https://www.google.com/search?q="+encodeURIComponent(q);
-}
-
+if(/^https?:\/\//i.test(q))url=q;
+else if(/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(q))url="https://"+q;
+else url="https://www.google.com/search?q="+encodeURIComponent(q);
 window.location.href=url;
 }
-
+function showHistory(){
+let h=JSON.parse(localStorage.getItem("ris-history")||"[]");
+let box=document.getElementById("history");
+if(!h.length){box.innerHTML='<div class="empty">No searches yet. Start searching!</div>';return;}
+box.innerHTML=h.map((x,i)=>'<div class="history-item"><span>🔎 '+escapeHTML(x)+'</span><button onclick="repeatSearch('+i+')">Search ↗</button></div>').join("");
+}
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function repeatSearch(i){
+let h=JSON.parse(localStorage.getItem("ris-history")||"[]");
+if(h[i]){document.getElementById("query").value=h[i];document.querySelector(".search").requestSubmit();}
+}
+function clearHistory(){
+if(confirm("Clear all search history?")){
+localStorage.removeItem("ris-history");
+showHistory();
+}
+}
 function toggleTheme(){
 document.body.classList.toggle("dark");
-
 let dark=document.body.classList.contains("dark");
-
-document.getElementById("theme").textContent=
-dark?"☀️":"🌙";
-
+document.getElementById("theme").textContent=dark?"☀️":"🌙";
 localStorage.setItem("ris-theme",dark?"dark":"light");
 }
-
 if(localStorage.getItem("ris-theme")==="dark"){
 document.body.classList.add("dark");
 document.getElementById("theme").textContent="☀️";
 }
+showHistory();
 </script>
-
 </body>
 </html>
