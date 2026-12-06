@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,10 +48,12 @@ footer{text-align:center;padding:25px;color:#98a4b6;font-size:12px}
 <div class="logo">🌐 RIS <span>Browser</span></div>
 <button class="theme" onclick="toggleTheme()" id="theme">🌙</button>
 </header>
+
 <main>
 <div class="greeting">WELCOME TO YOUR PERSONAL BROWSER</div>
 <h1>Explore <span>Everything.</span></h1>
 <div class="subtitle">A simple, fast and beautiful browsing experience.</div>
+
 <form class="search" onsubmit="searchWeb(event)">
 <input id="query" placeholder="Search Google or enter a website..." autocomplete="off" required>
 <button type="submit">Search ↗</button>
@@ -80,52 +83,112 @@ footer{text-align:center;padding:25px;color:#98a4b6;font-size:12px}
 
 <div class="info">YOUR INTERNET. YOUR CONTROL.</div>
 </main>
+
 <footer>© 2026 RIS Browser · Made with ❤️</footer>
+
 <script>
+function getHistory(){
+try{
+const data=JSON.parse(localStorage.getItem("ris-history")||"[]");
+return Array.isArray(data)?data:[];
+}catch(error){
+return [];
+}
+}
+
+function saveHistory(q){
+let history=getHistory();
+history=history.filter(x=>x!==q);
+history.unshift(q);
+try{
+localStorage.setItem("ris-history",JSON.stringify(history.slice(0,20)));
+}catch(error){
+console.log("History could not be saved",error);
+}
+}
+
 function searchWeb(e){
 e.preventDefault();
 let q=document.getElementById("query").value.trim();
 if(!q)return;
-let history=JSON.parse(localStorage.getItem("ris-history")||"[]");
-history=history.filter(x=>x!==q);
-history.unshift(q);
-localStorage.setItem("ris-history",JSON.stringify(history.slice(0,20)));
+
+saveHistory(q);
+
 let url;
-if(/^https?:\/\//i.test(q))url=q;
-else if(/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(q))url="https://"+q;
-else url="https://www.google.com/search?q="+encodeURIComponent(q);
+if(/^https?:\/\//i.test(q)){
+url=q;
+}else if(/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(q)){
+url="https://"+q;
+}else{
+url="https://www.google.com/search?q="+encodeURIComponent(q);
+}
 window.location.href=url;
 }
+
 function showHistory(){
-let h=JSON.parse(localStorage.getItem("ris-history")||"[]");
+let h=getHistory();
 let box=document.getElementById("history");
-if(!h.length){box.innerHTML='<div class="empty">No searches yet. Start searching!</div>';return;}
-box.innerHTML=h.map((x,i)=>'<div class="history-item"><span>🔎 '+escapeHTML(x)+'</span><button onclick="repeatSearch('+i+')">Search ↗</button></div>').join("");
+
+if(!h.length){
+box.innerHTML='<div class="empty">No searches yet. Start searching!</div>';
+return;
 }
+
+box.innerHTML=h.map((x,i)=>
+'<div class="history-item"><span>🔎 '+escapeHTML(String(x))+'</span><button onclick="repeatSearch('+i+')">Search ↗</button></div>'
+).join("");
+}
+
 function escapeHTML(s){
-return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+return s.replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
 }
+
 function repeatSearch(i){
-let h=JSON.parse(localStorage.getItem("ris-history")||"[]");
-if(h[i]){document.getElementById("query").value=h[i];document.querySelector(".search").requestSubmit();}
+let h=getHistory();
+if(h[i]){
+document.getElementById("query").value=h[i];
+document.querySelector(".search").requestSubmit();
 }
+}
+
 function clearHistory(){
 if(confirm("Clear all search history?")){
 localStorage.removeItem("ris-history");
 showHistory();
 }
 }
+
 function toggleTheme(){
 document.body.classList.toggle("dark");
 let dark=document.body.classList.contains("dark");
 document.getElementById("theme").textContent=dark?"☀️":"🌙";
 localStorage.setItem("ris-theme",dark?"dark":"light");
 }
+
+function loadTheme(){
 if(localStorage.getItem("ris-theme")==="dark"){
 document.body.classList.add("dark");
 document.getElementById("theme").textContent="☀️";
 }
+}
+
+loadTheme();
 showHistory();
+
+/* Refresh history when returning from Google or another website */
+window.addEventListener("pageshow",showHistory);
+window.addEventListener("focus",showHistory);
+document.addEventListener("visibilitychange",function(){
+if(!document.hidden){
+showHistory();
+}
+});
 </script>
 </body>
 </html>
